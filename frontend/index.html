@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UCC / UNITED CYCLE GmbH — Munich &amp; Global</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ucc-red: #C8242B;
+      --ucc-red-hover: #A81C22;
+      --ucc-dark: #181818;
+      --ucc-surface: #F7F7F8;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #181818;
+      background: #FFFFFF;
+      margin: 0;
+    }
+    .font-display {
+      font-family: 'Oswald', 'Inter', sans-serif;
+      letter-spacing: 0.02em;
+    }
+    .ucc-btn-red {
+      background-color: var(--ucc-red);
+      color: #FFFFFF;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .ucc-btn-red:hover {
+      background-color: var(--ucc-red-hover);
+    }
+    .mountain-bg {
+      background-color: #F4F5F7;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%23E9ECEF' d='M0,288L240,128L480,240L720,96L960,224L1200,144L1440,256L1440,320L0,320Z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: bottom center;
+      background-size: 100% 65%;
+    }
+    .skyline-bg {
+      background-color: #FFFFFF;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 180' preserveAspectRatio='none'%3E%3Cpath fill='%23F3F4F6' d='M0,180 L0,120 L40,120 L40,80 L85,80 L85,130 L120,130 L120,50 L170,50 L170,115 L220,115 L220,90 L265,90 L265,140 L310,140 L310,60 L370,60 L370,125 L430,125 L430,75 L480,75 L480,135 L540,135 L540,40 L590,40 L590,110 L650,110 L650,85 L710,85 L710,130 L780,130 L780,55 L835,55 L835,120 L900,120 L900,95 L960,95 L960,140 L1020,140 L1020,65 L1085,65 L1085,115 L1145,115 L1145,85 L1200,85 L1200,180 Z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: bottom center;
+      background-size: 100% 130px;
+    }
+    .equipment-wave {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' fill='none'%3E%3Cpath d='M0 70 Q 150 20, 300 70 T 600 70 T 900 70 T 1200 70' stroke='%23C8242B' stroke-width='4' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 100% 120px;
+    }
+    .nav-dropdown:hover .nav-dropdown-menu {
+      display: block;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-[#181818]">
+
+  <!-- Top Navigation -->
+  <header class="bg-[#181818] text-white sticky top-0 z-50 border-b border-neutral-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <button type="button" onclick="navigate('home')" class="flex items-center gap-2 text-left cursor-pointer shrink-0">
+        <span class="font-display text-2xl font-bold italic tracking-wider text-white">UCC</span>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium tracking-wide">
+        <button type="button" onclick="navigate('home')" data-nav="home" class="nav-link hover:text-white text-neutral-300 transition py-2">Home</button>
+        <div class="relative nav-dropdown">
+          <button type="button" onclick="navigate('products')" data-nav="products" class="nav-link hover:text-white text-neutral-300 transition py-2 flex items-center gap-1">
+            <span data-i18n="nav_products">Product Center</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+          </button>
+          <div class="nav-dropdown-menu hidden absolute left-0 top-full w-48 bg-[#222222] border border-neutral-700 rounded shadow-xl py-1.5 z-50">
+            <button type="button" onclick="navigate('products')" class="block w-full text-left px-4 py-2 text-xs text-neutral-200 hover:bg-[#C8242B] hover:text-white">All Bicycles</button>
+            <button type="button" onclick="navigate('product-detail', {slug:'sonic-2'})" class="block w-full text-left px-4 py-2 text-xs text-neutral-200 hover:bg-[#C8242B] hover:text-white">Sonic 2</button>
+            <button type="button" onclick="navigate('product-detail', {slug:'shockwave-pro-105'})" class="block w-full text-left px-4 py-2 text-xs text-neutral-200 hover:bg-[#C8242B] hover:text-white">Shockwave PRO 105</button>
+            <button type="button" onclick="navigate('product-detail', {slug:'gallop-disc-20s'})" class="block w-full text-left px-4 py-2 text-xs text-neutral-200 hover:bg-[#C8242B] hover:text-white">Gallop DISC 20S</button>
+            <button type="button" onclick="navigate('equipment')" class="block w-full text-left px-4 py-2 text-xs text-neutral-200 hover:bg-[#C8242B] hover:text-white">Equipment</button>
+          </div>
+        </div>
+        <div class="relative nav-dropdown">
+          <button type="button" onclick="navigate('news')" data-nav="news" class="nav-link hover:text-white text-neutral-300 transition py-2 flex items-center gap-1">
+            <span data-i18n="nav_news">News &amp; Media</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+          </button>
+          <div class="nav-dropdown-menu hidden absolute left-0 top-full w-44 bg-[#222222] border border-neutral-700 rounded shadow-xl py-1.5 z-50">
+            <button type="button" onclick="navigate('news')" class="block w-full text-left px-4 py-2 text-xs text-neutral-200 hover:bg-[#C8242B] hover:text-white">News Updates</button>
+            <button type="button" onclick="navigate('club')" class="block w-full text-left px-4 py-2 text-xs text-neutral-200 hover:bg-[#C8242B] hover:text-white">Riding Club</button>
+            <button type="button" onclick="navigate('help')" class="block w-full text-left px-4 py-2 text-xs text-neutral-200 hover:bg-[#C8242B] hover:text-white">Help Center</button>
+          </div>
+        </div>
+        <button type="button" onclick="navigate('technology')" data-nav="technology" class="nav-link hover:text-white text-neutral-300 transition py-2" data-i18n="nav_tech">Technology</button>
+        <button type="button" onclick="navigate('about')" data-nav="about" class="nav-link hover:text-white text-neutral-300 transition py-2" data-i18n="nav_about">About Us</button>
+        <button type="button" onclick="navigate('contact')" data-nav="contact" class="nav-link hover:text-white text-neutral-300 transition py-2" data-i18n="nav_contact">Contact</button>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" onclick="navigate('search')" title="Search" class="p-1.5 text-neutral-300 hover:text-white transition">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </button>
+        <button type="button" onclick="navigate('cart')" title="Cart" class="relative p-1.5 text-neutral-300 hover:text-white transition">
+          <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+          <span id="cart-badge" class="hidden absolute -top-1 -right-1 bg-[#C8242B] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button type="button" onclick="navigate('account')" title="Rider Account" class="p-1.5 text-neutral-300 hover:text-white transition">
+          <i data-lucide="user" class="w-4 h-4"></i>
+        </button>
+        <button type="button" id="lang-toggle" onclick="toggleLanguage()" class="text-[11px] font-semibold tracking-wider text-neutral-300 hover:text-white border border-neutral-700 rounded px-2 py-1">
+          DE / EN
+        </button>
+        <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-1.5 text-neutral-300 hover:text-white" aria-label="Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#222222] border-t border-neutral-800 px-4 py-3 space-y-2 text-xs">
+      <button type="button" onclick="navigate('home'); toggleMobileMenu();" class="block w-full text-left py-1.5 text-neutral-200">Home</button>
+      <button type="button" onclick="navigate('products'); toggleMobileMenu();" class="block w-full text-left py-1.5 text-neutral-200">Product Center</button>
+      <button type="button" onclick="navigate('equipment'); toggleMobileMenu();" class="block w-full text-left py-1.5 text-neutral-200">Equipment</button>
+      <button type="button" onclick="navigate('news'); toggleMobileMenu();" class="block w-full text-left py-1.5 text-neutral-200">News &amp; Media</button>
+      <button type="button" onclick="navigate('technology'); toggleMobileMenu();" class="block w-full text-left py-1.5 text-neutral-200">Technology</button>
+      <button type="button" onclick="navigate('about'); toggleMobileMenu();" class="block w-full text-left py-1.5 text-neutral-200">About Us</button>
+      <button type="button" onclick="navigate('club'); toggleMobileMenu();" class="block w-full text-left py-1.5 text-neutral-200">Riding Club</button>
+      <button type="button" onclick="navigate('contact'); toggleMobileMenu();" class="block w-full text-left py-1.5 text-neutral-200">Contact</button>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-[#181818] text-white text-xs px-4 py-3 rounded shadow-lg border-l-4 border-[#C8242B] flex items-center gap-2">
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Main Dynamic View Container -->
+  <main id="app-main" class="flex-1"></main>
+
+  <!-- Global Footer -->
+  <footer class="bg-[#181818] text-neutral-400 pt-12 pb-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-neutral-800">
+        <div class="md:col-span-4 space-y-3">
+          <div class="font-display text-2xl font-bold italic tracking-wider text-white">UCC</div>
+          <p class="text-xs text-neutral-400" data-i18n="footer_slogan">Professional Riding Equipment, Lead Your Life</p>
+          <div class="text-xs space-y-1 pt-1">
+            <p>E-MAIL (Info): <a href="mailto:info@uccbikes.de" class="text-neutral-200 hover:text-white">info@uccbikes.de</a></p>
+            <p>E-MAIL (OEM): <a href="mailto:oem@uccbikes.de" class="text-neutral-200 hover:text-white">oem@uccbikes.de</a></p>
+          </div>
+          <div class="flex items-center gap-2.5 pt-2">
+            <button type="button" onclick="navigate('club')" class="w-7 h-7 rounded-full bg-white text-[#181818] flex items-center justify-center hover:bg-[#C8242B] hover:text-white transition" title="Riding Club"><i data-lucide="globe" class="w-3.5 h-3.5"></i></button>
+            <button type="button" onclick="navigate('news')" class="w-7 h-7 rounded-full bg-white text-[#181818] flex items-center justify-center hover:bg-[#C8242B] hover:text-white transition" title="Media"><i data-lucide="play" class="w-3.5 h-3.5"></i></button>
+            <button type="button" onclick="navigate('products')" class="w-7 h-7 rounded-full bg-white text-[#181818] flex items-center justify-center hover:bg-[#C8242B] hover:text-white transition" title="Bikes"><i data-lucide="bike" class="w-3.5 h-3.5"></i></button>
+            <button type="button" onclick="navigate('contact')" class="w-7 h-7 rounded-full bg-white text-[#181818] flex items-center justify-center hover:bg-[#C8242B] hover:text-white transition" title="Email"><i data-lucide="mail" class="w-3.5 h-3.5"></i></button>
+          </div>
+        </div>
+
+        <div class="md:col-span-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 text-xs">
+          <div>
+            <h4 class="text-white font-semibold mb-3">Product Center</h4>
+            <ul class="space-y-1.5">
+              <li><button type="button" onclick="navigate('products', {category:'mountain'})" class="hover:text-white">Mountain Bikes</button></li>
+              <li><button type="button" onclick="navigate('products', {category:'road'})" class="hover:text-white">Road Bikes</button></li>
+              <li><button type="button" onclick="navigate('products', {category:'road'})" class="hover:text-white">Urban Commuter</button></li>
+              <li><button type="button" onclick="navigate('products', {category:'gravel'})" class="hover:text-white">Gravel Series</button></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-white font-semibold mb-3">News &amp; Media</h4>
+            <ul class="space-y-1.5">
+              <li><button type="button" onclick="navigate('news')" class="hover:text-white">Race Reports</button></li>
+              <li><button type="button" onclick="navigate('news')" class="hover:text-white">Press Releases</button></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-white font-semibold mb-3">Riding Club</h4>
+            <ul class="space-y-1.5">
+              <li><button type="button" onclick="navigate('club')" class="hover:text-white">Munich Peloton</button></li>
+              <li><button type="button" onclick="navigate('club')" class="hover:text-white">Berlin Club</button></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-white font-semibold mb-3">About UCC</h4>
+            <ul class="space-y-1.5">
+              <li><button type="button" onclick="navigate('about')" class="hover:text-white">Brand Story</button></li>
+              <li><button type="button" onclick="navigate('technology')" class="hover:text-white">R&amp;D Munich</button></li>
+              <li><button type="button" onclick="navigate('technology')" class="hover:text-white">OEM Services</button></li>
+              <li><button type="button" onclick="navigate('about')" class="hover:text-white">German Hubs</button></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-white font-semibold mb-3">Help Center</h4>
+            <ul class="space-y-1.5">
+              <li><button type="button" onclick="navigate('help')" class="hover:text-white">Sizing Guide</button></li>
+              <li><button type="button" onclick="navigate('help')" class="hover:text-white">Warranty</button></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-white font-semibold mb-3">Contact Center</h4>
+            <ul class="space-y-1.5">
+              <li><button type="button" onclick="navigate('club')" class="hover:text-white">Join UCC</button></li>
+              <li><button type="button" onclick="navigate('contact')" class="hover:text-white">Dealer Inquiry</button></li>
+              <li><button type="button" onclick="navigate('contact')" class="hover:text-white">Munich HQ</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-neutral-500">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="navigate('privacy')" class="hover:text-neutral-300">Privacy Policy</button>
+          <span>|</span>
+          <button type="button" onclick="navigate('privacy')" class="hover:text-neutral-300">Terms of Use</button>
+          <span class="ml-2">HRB 248910 Amtsgericht München &middot; &copy; 2025 UCC / UNITED CYCLE GmbH</span>
+        </div>
+        <div>
+          <select aria-label="Partner Links" onchange="if(this.value){navigate(this.value); this.value='';}" class="bg-[#222222] border border-neutral-700 text-neutral-300 text-xs rounded px-3 py-1.5">
+            <option value="">Partner Links</option>
+            <option value="technology">Munich R&amp;D Lab</option>
+            <option value="club">Bavarian Alpine Tour</option>
+            <option value="contact">OEM Partnerships</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const ASSETS = {
+      hero: "/assets/hero-road-bike.jpg",
+      sonic2: "/assets/sonic-2.jpg",
+      shockwave: "/assets/shockwave-pro-105.jpg",
+      gallop: "/assets/gallop-disc-20s.jpg",
+      peloton: "/assets/about-peloton.jpg",
+      mtb: "/assets/mtb-trail.jpg"
+    };
+
+    const PRODUCTS = [
+      {
+        id: "ucc-sonic-2",
+        slug: "sonic-2",
+        name: "Sonic 2",
+        category: "Mountain Bike",
+        category_slug: "mountain",
+        price_eur: 649.00,
+        badge: "2025 LAUNCH",
+        tagline: "Aero-sculpted carbon endurance geometry with internal cable routing, hydraulic disc brakes, and Munich wind-tunnel validation.",
+        description: "Choose your next ride with support from UCC. Confirm the specification, fit and availability with our team.",
+        image: ASSETS.sonic2,
+        colors: [
+          { name: "Red", hex: "#C8242B" },
+          { name: "Carbon Black", hex: "#1F2937" },
+          { name: "Alpine Orange", hex: "#EA580C" }
+        ],
+        sizes: ["48cm", "51cm", "54cm", "57cm"],
+        specs: {
+          frame: "UCC Monocoque Carbon XC / Trail Geometry",
+          fork: "Front Fork Stabilization System — Tapered Carbon Steerer",
+          drivetrain: "Wide-Ratio 12-Speed High-Speed Cassette",
+          crankset: "CNC-Machined Alloy Forged Hollow Chainring",
+          brakes: "Hydraulic Disc Brakes 180/160mm",
+          weight: "10.8 kg"
+        }
+      },
+      {
+        id: "ucc-shockwave-pro-105",
+        slug: "shockwave-pro-105",
+        name: "Shockwave PRO 105",
+        category: "Urban / Road Bike",
+        category_slug: "road",
+        price_eur: 1999.00,
+        badge: "BESTSELLER",
+        tagline: "Championship-proven carbon road platform engineered for Bavarian alpine climbs and high-speed criterium sprints.",
+        description: "Choose your next ride with support from UCC. Confirm the specification, fit and availability with our team.",
+        image: ASSETS.shockwave,
+        colors: [
+          { name: "Matte Black", hex: "#181818" },
+          { name: "Crimson Red", hex: "#C8242B" }
+        ],
+        sizes: ["48cm", "51cm", "54cm", "57cm"],
+        specs: {
+          frame: "UCC Aero Carbon Road Monocoque",
+          fork: "Full Carbon Tapered Aero Blade",
+          drivetrain: "Shimano 105 2x12-Speed",
+          crankset: "50/34T Alloy Forged Hollow Crankset",
+          brakes: "Shimano 105 Hydraulic Flat-Mount Disc",
+          weight: "7.9 kg"
+        }
+      },
+      {
+        id: "ucc-gallop-disc-20s",
+        slug: "gallop-disc-20s",
+        name: "Gallop DISC 20S",
+        category: "Gravel / Road Bike",
+        category_slug: "gravel",
+        price_eur: 529.00,
+        badge: "ALL TERRAIN",
+        tagline: "Versatile all-road gravel machine tuned for Black Forest pine climbs, cobblestone commutes, and endurance touring.",
+        description: "Choose your next ride with support from UCC. Confirm the specification, fit and availability with our team.",
+        image: ASSETS.gallop,
+        colors: [
+          { name: "Charcoal", hex: "#374151" },
+          { name: "Forest Olive", hex: "#3F6212" }
+        ],
+        sizes: ["48cm", "51cm", "54cm", "57cm"],
+        specs: {
+          frame: "Hydroformed 6061-T6 Alloy Endurance Gravel",
+          fork: "Vibration-Damping Carbon Gravel Fork",
+          drivetrain: "20-Speed All-Terrain Wide-Range",
+          crankset: "Dual-Ring Forged Alloy Compact",
+          brakes: "Mechanical/Hydraulic Disc 160mm",
+          weight: "10.4 kg"
+        }
+      }
+    ];
+
+    const EQUIPMENT = [
+      { id: "eq-apparel", name: "CYCLING APPAREL", subtitle: "Aerodynamic jerseys, bib shorts & alpine weather layers", image: ASSETS.peloton },
+      { id: "eq-accessories", name: "BIKE ACCESSORIES", subtitle: "Carbon bottle cages, GPS mounts & precision maintenance tools", image: ASSETS.hero },
+      { id: "eq-safety", name: "SAFETY PROTECTION", subtitle: "MIPS-ready aero helmets, eyewear & high-visibility lights", image: ASSETS.mtb },
+      { id: "eq-footwear", name: "CYCLING FOOTWEAR", subtitle: "Carbon-sole road shoes & rugged SPD gravel footwear", image: ASSETS.gallop }
+    ];
+
+    const NEWS = [
+      {
+        slug: "12-speed-carbon-race-mtb-review",
+        date: "2025-06-08",
+        tag: "NEWS",
+        title: "12 Speed Carbon Race MTB Review",
+        summary: "Discover the ride, explore the range and get advice for your next outing.",
+        leadHeading: "Mountain riding, considered",
+        leadBody: "From drivetrain range to ride position, a mountain bike works best when its parts suit the terrain. Think about the climbs, surfaces and distances you ride most often.",
+        secHeading: "Before your next trail ride",
+        secBody: "Check tyre condition, brake function and drivetrain adjustment. A dealer can help you assess fit and confirm the current specification of your chosen model.",
+        image: ASSETS.mtb
+      },
+      {
+        slug: "24-speed-xc-champion-pedigree",
+        date: "2025-05-27",
+        tag: "NEWS",
+        title: "24-Speed XC Champion Pedigree",
+        summary: "Discover the ride, explore the range and get advice for your next outing.",
+        leadHeading: "Find your rhythm on the trail",
+        leadBody: "Cross-country riding asks for control on changing ground and a comfortable rhythm on climbs. Choose your setup around your own riding rather than a single headline number.",
+        secHeading: "Make the setup yours",
+        secBody: "Ask about fit, gearing and tyre choice for your usual routes. Confirm model-specific equipment with UCC before choosing your next bike.",
+        image: ASSETS.sonic2
+      },
+      {
+        slug: "all-terrain-endurance-road-bike",
+        date: "2025-03-09",
+        tag: "NEWS",
+        title: "All Terrain Endurance Road Bike",
+        summary: "Discover the ride, explore the range and get advice for your next outing.",
+        leadHeading: "Go beyond your usual route",
+        leadBody: "Longer rides start with a bike that feels right. Consider your riding position, the surfaces on your route and the support you need along the way.",
+        secHeading: "Prepare for the distance",
+        secBody: "Plan your route, carry essential repair equipment and check your bike before leaving. For bicycle selection and fit advice, speak with UCC.",
+        image: ASSETS.peloton
+      }
+    ];
+
+    const TIMELINE = [
+      { year: 1990, title: "Foundation in Munich", desc: "UNITED CYCLE GmbH founded in Munich with a focus on precision steel and alloy road frames.", image: ASSETS.hero },
+      { year: 1997, title: "Hydroforming & Alloy Lab", desc: "Introduced automated hydroforming lines and ultrasonic weld inspection across Bavarian workshops.", image: ASSETS.gallop },
+      { year: 2003, title: "Alpine Pro Team Partnership", desc: "Partnered with European continental road squads for high-altitude endurance testing.", image: ASSETS.peloton },
+      { year: 2008, title: "European Expansion & Carbon Breakthrough", desc: "UCC launched its Munich R&D studio and monocoque carbon road platform, rapidly becoming a leading performance cycling brand across Germany and Europe.", image: ASSETS.shockwave },
+      { year: 2011, title: "International OEM Division", desc: "Expanded full-process German engineering and precision frame assembly for global partner brands.", image: ASSETS.sonic2 },
+      { year: 2017, title: "Wind-Tunnel Aero Validation", desc: "Established dedicated Munich aerodynamic testing protocols for endurance and race frames.", image: ASSETS.hero },
+      { year: 2020, title: "36-Country Distribution Network", desc: "Scaled Hamburg logistics hub and European retail network to 300,000 annual units.", image: ASSETS.peloton },
+      { year: 2023, title: "Green Mobility & E-Performance", desc: "Integrated sustainable carbon layup recycling and urban commuter platforms across Germany.", image: ASSETS.gallop },
+      { year: 2026, title: "Next-Gen Sonic & Global Peloton", desc: "Over 862,000 active UCC riders worldwide logging 2.86 billion cumulative kilometers.", image: ASSETS.mtb }
+    ];
+
+    const ABOUT_TABS = {
+      "Company Profile": {
+        heading: "UNITED CYCLE GmbH — Munich & Global",
+        body: "Founded in 1990, UCC / UNITED CYCLE combines German precision engineering with over three decades of high-performance bicycle manufacturing. From carbon road racers tested on Bavarian alpine passes to rugged Black Forest trail bikes, every frame reflects strict tolerances and aerodynamic craftsmanship."
+      },
+      "Core Business": {
+        heading: "R&D, OEM Engineering & European Retail",
+        body: "UCC operates robotic frame welding, hydroforming, and carbon layup laboratories in Munich, serving 36 countries with 300,000 annual units across pro racing, gravel, and urban commuter lines."
+      },
+      "Corporate Honors": {
+        heading: "European Design & Engineering Recognition",
+        body: "Awarded multiple German cycling innovation honors for monocoque carbon endurance geometry, wind-tunnel frame validation, and sustainable urban mobility."
+      },
+      "Brand Culture": {
+        heading: "Always Passion on the Ride",
+        body: "From Munich Peloton weekend climbs to the Berlin Urban Criterium, UCC builds community around precision engineering and shared miles."
+      }
+    };
+
+    const I18N = {
+      en: {
+        nav_products: "Product Center",
+        nav_news: "News & Media",
+        nav_tech: "Technology",
+        nav_about: "About Us",
+        nav_contact: "Contact",
+        hero_sub: "ENJOY SPEED, RIDE BEYOND LIMITS",
+        hero_cta: "Explore Our Products",
+        footer_slogan: "Professional Riding Equipment, Lead Your Life"
+      },
+      de: {
+        nav_products: "Produktcenter",
+        nav_news: "News & Medien",
+        nav_tech: "Technologie",
+        nav_about: "Über uns",
+        nav_contact: "Kontakt",
+        hero_sub: "TEMPO ERLEBEN, GRENZEN ÜBERWINDEN",
+        hero_cta: "Produkte entdecken",
+        footer_slogan: "Professionelle Radsport-Ausrüstung, Lead Your Life"
+      }
+    };
+
+    const state = {
+      route: "home",
+      params: {},
+      lang: "en",
+      heroSlide: 0,
+      aboutTab: "Company Profile",
+      launchTab: "Road Bikes",
+      launchIndex: 0,
+      selectedColor: "Red",
+      selectedSize: "51cm",
+      timelineYear: 2008,
+      productFilter: "all",
+      searchQuery: "Sonic 2",
+      cart: [
+        {
+          slug: "sonic-2",
+          name: "Sonic 2",
+          category: "Mountain Bike",
+          color: "Red",
+          size: "51cm",
+          quantity: 1,
+          price: 649.00,
+          image: ASSETS.sonic2
+        }
+      ],
+      enquiries: [],
+      orders: [],
+      lastEnquiry: null,
+      lastOrder: {
+        reference: "UCC-PREVIEW-001",
+        full_name: "Alex Rider",
+        email: "alex@example.com",
+        delivery_method: "Dealer collection",
+        items: [{ name: "Sonic 2", color: "Red", size: "51cm", quantity: 1, price: 649.00 }],
+        total: 649.00
+      }
+    };
+
+    try {
+      const savedCart = localStorage.getItem("ucc_cart");
+      if (savedCart) state.cart = JSON.parse(savedCart);
+    } catch (e) {}
+
+    function saveCart() {
+      try { localStorage.setItem("ucc_cart", JSON.stringify(state.cart)); } catch (e) {}
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const badge = document.getElementById("cart-badge");
+      const count = state.cart.reduce((sum, i) => sum + i.quantity, 0);
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === "en" ? "de" : "en";
+      document.getElementById("lang-toggle").textContent = state.lang === "en" ? "DE / EN" : "EN / DE";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[state.lang][key]) el.textContent = I18N[state.lang][key];
+      });
+      render();
+      showToast(state.lang === "de" ? "Sprache auf Deutsch umgestellt" : "Language switched to English");
+    }
+
+    function navigate(route, params = {}) {
+      state.route = route;
+      state.params = params;
+      if (params.category) state.productFilter = params.category;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    }
+
+    function addToCart(slug, color, size) {
+      const p = PRODUCTS.find(x => x.slug === slug) || PRODUCTS[0];
+      const c = color || p.colors[0].name;
+      const s = size || p.sizes[1];
+      const existing = state.cart.find(i => i.slug === p.slug && i.color === c && i.size === s);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        state.cart.push({
+          slug: p.slug,
+          name: p.name,
+          category: p.category,
+          color: c,
+          size: s,
+          quantity: 1,
+          price: p.price_eur,
+          image: p.image
+        });
+      }
+      saveCart();
+      showToast(`Added ${p.name} (${c}, ${s}) to cart`);
+    }
+
+    function updateQty(index, delta) {
+      state.cart[index].quantity += delta;
+      if (state.cart[index].quantity <= 0) state.cart.splice(index, 1);
+      saveCart();
+      render();
+    }
+
+    function formatEur(val) {
+      return "€" + Number(val).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderHome() {
+      const slides = [
+        { title: "UNITED\nCYCLE", sub: I18N[state.lang].hero_sub, img: ASSETS.hero },
+        { title: "SONIC 2\nCARBON", sub: "12-SPEED ALPINE TRAIL PRECISION", img: ASSETS.mtb },
+        { title: "SHOCKWAVE\nPRO 105", sub: "MUNICH WIND-TUNNEL AERO ROAD", img: ASSETS.peloton }
+      ];
+      const curSlide = slides[state.heroSlide % slides.length];
+      const launchBike = PRODUCTS[state.launchIndex % PRODUCTS.length];
+      const tabContent = ABOUT_TABS[state.aboutTab];
+
+      return `
+        <!-- Hero Section -->
+        <section class="relative h-[460px] sm:h-[540px] bg-neutral-900 overflow-hidden">
+          <img src="${curSlide.img}" alt="UCC Cycling Hero" class="w-full h-full object-cover opacity-85" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/30"></div>
+
+          <button type="button" onclick="state.heroSlide=(state.heroSlide+2)%3; render();" class="absolute left-4 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center border border-white/20">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button type="button" onclick="state.heroSlide=(state.heroSlide+1)%3; render();" class="absolute right-4 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center border border-white/20">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+
+          <div class="absolute inset-x-0 bottom-10 max-w-7xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <h1 class="font-display text-4xl sm:text-6xl font-bold text-white leading-none whitespace-pre-line tracking-tight">${curSlide.title}</h1>
+            <div class="sm:text-right space-y-3">
+              <p class="text-xs sm:text-sm font-semibold italic tracking-widest text-white uppercase">${curSlide.sub}</p>
+              <button type="button" onclick="navigate('products')" class="bg-white hover:bg-neutral-100 text-[#181818] text-xs font-semibold px-5 py-2.5 rounded shadow transition">
+                ${I18N[state.lang].hero_cta}
+              </button>
+            </div>
+          </div>
+
+          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2">
+            ${[0,1,2].map(i => `<button type="button" onclick="state.heroSlide=${i}; render();" class="h-1.5 rounded-full transition-all ${state.heroSlide===i ? 'w-6 bg-white' : 'w-2 bg-white/40'}"></button>`).join("")}
+          </div>
+        </section>
+
+        <!-- About UCC -->
+        <section class="py-16 bg-white relative overflow-hidden">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="hidden md:block absolute -top-6 right-12 font-display text-8xl font-bold text-neutral-100 select-none pointer-events-none">1990</div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div class="lg:col-span-6 space-y-5">
+                <div class="flex items-center gap-2">
+                  <span class="text-[#C8242B] font-bold text-xl leading-none">//</span>
+                  <h2 class="text-2xl font-bold tracking-tight">About UCC</h2>
+                </div>
+                <div class="flex flex-wrap gap-2 border-b border-neutral-200 pb-3">
+                  ${Object.keys(ABOUT_TABS).map(tab => `
+                    <button type="button" onclick="state.aboutTab='${tab}'; render();" class="text-xs font-semibold px-3.5 py-1.5 rounded-full transition ${state.aboutTab===tab ? 'bg-[#C8242B] text-white' : 'text-neutral-500 hover:text-neutral-900'}">
+                      ${tab}
+                    </button>
+                  `).join("")}
+                </div>
+                <h3 class="text-sm font-bold text-neutral-900">${tabContent.heading}</h3>
+                <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">${tabContent.body}</p>
+                <button type="button" onclick="navigate('about')" class="ucc-btn-red text-xs font-semibold px-5 py-2.5 rounded-full inline-flex items-center gap-2">
+                  Learn More <span>&rarr;</span>
+                </button>
+              </div>
+              <div class="lg:col-span-6 grid grid-cols-2 gap-4 items-center">
+                <img src="${ASSETS.peloton}" alt="Bavarian Alpine Road" class="rounded-xl shadow-md w-full h-48 object-cover col-span-2 sm:col-span-1 sm:translate-y-4" />
+                <img src="${ASSETS.mtb}" alt="UCC Precision Engineering" class="rounded-xl shadow-md w-full h-48 object-cover col-span-2 sm:col-span-1 sm:-translate-y-4" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Annual Top 3 Bestsellers -->
+        <section class="py-16 mountain-bg">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-center text-xl sm:text-2xl font-bold tracking-tight mb-10">&mdash; Annual Top 3 Bestsellers &mdash;</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+              ${PRODUCTS.map((p, idx) => `
+                <div onclick="navigate('product-detail', {slug:'${p.slug}'})" class="cursor-pointer bg-white rounded-xl border border-neutral-200/80 p-5 text-center shadow-sm hover:shadow-lg transition ${idx===1 ? 'md:-translate-y-3 md:py-7 ring-1 ring-neutral-200' : ''}">
+                  <div class="bg-[#F8F8F9] rounded-lg p-3 mb-4 h-44 flex items-center justify-center overflow-hidden">
+                    <img src="${p.image}" alt="${p.name}" class="max-h-full w-auto object-contain" />
+                  </div>
+                  <p class="text-[11px] text-neutral-500 font-medium">${p.category}</p>
+                  <h3 class="text-base font-bold mt-0.5">${p.name}</h3>
+                  <p class="text-xs font-semibold text-[#C8242B] mt-1">From ${formatEur(p.price_eur)}</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+
+        <!-- Product Category Dark Band -->
+        <section class="bg-[#1C1C1C] text-white py-10">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="text-lg font-bold">Product Category</h2>
+              <button type="button" onclick="navigate('products')" class="text-xs text-neutral-400 hover:text-white">View More &gt;</button>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <button type="button" onclick="navigate('products', {category:'all'})" class="border border-neutral-600 hover:border-[#C8242B] hover:bg-[#C8242B]/10 py-3 px-4 text-xs font-semibold tracking-wider transition">NEW ARRIVAL</button>
+              <button type="button" onclick="navigate('products', {category:'mountain'})" class="border border-neutral-600 hover:border-[#C8242B] hover:bg-[#C8242B]/10 py-3 px-4 text-xs font-semibold tracking-wider transition">MOUNTAIN BIKE</button>
+              <button type="button" onclick="navigate('products', {category:'road'})" class="border border-neutral-600 hover:border-[#C8242B] hover:bg-[#C8242B]/10 py-3 px-4 text-xs font-semibold tracking-wider transition">ROAD VEHICLE</button>
+              <button type="button" onclick="navigate('products', {category:'gravel'})" class="border border-neutral-600 hover:border-[#C8242B] hover:bg-[#C8242B]/10 py-3 px-4 text-xs font-semibold tracking-wider transition">URBAN COMMUTER</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- New Product Launch -->
+        <section class="py-16 bg-white">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+              <h2 class="text-xl font-bold">New Product Launch</h2>
+              <div class="flex flex-wrap gap-4 text-xs font-medium">
+                ${["Road Bikes", "Mountain Bikes", "City Bikes", "Folding Bikes"].map((t, i) => `
+                  <button type="button" onclick="state.launchTab='${t}'; state.launchIndex=${i % 3}; render();" class="pb-1 border-b-2 transition ${state.launchTab===t ? 'border-[#C8242B] text-[#C8242B] font-semibold' : 'border-transparent text-neutral-500 hover:text-neutral-900'}">${t}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="bg-[#F9FAFB] border border-neutral-200 rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-4 space-y-5 border-l-2 border-[#C8242B] pl-4">
+                <div>
+                  <h4 class="text-xs font-bold text-neutral-900">Front Fork Stabilization System</h4>
+                  <p class="text-[11px] text-neutral-500 mt-1">Tapered carbon steerers absorb cobblestone vibration without sacrificing steering precision.</p>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-neutral-900">Alloy Forged Chainring</h4>
+                  <p class="text-[11px] text-neutral-500 mt-1">CNC-machined hollow crankset delivers crisp power transfer on steep alpine climbs.</p>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-neutral-900">High-Speed Cassette</h4>
+                  <p class="text-[11px] text-neutral-500 mt-1">Wide-ratio 12-speed drivetrain tuned for effortless cadence shifts across all gradients.</p>
+                </div>
+              </div>
+
+              <div class="lg:col-span-4 flex items-center justify-center bg-white rounded-xl p-4 border border-neutral-100">
+                <img src="${launchBike.image}" alt="${launchBike.name}" class="max-h-56 w-auto object-contain" />
+              </div>
+
+              <div class="lg:col-span-4 flex items-center justify-between gap-4">
+                <div class="space-y-4">
+                  <div>
+                    <p class="text-[10px] font-bold tracking-widest text-neutral-400 uppercase">UNITED CYCLE 2025</p>
+                    <h3 class="text-xl font-bold uppercase">${launchBike.name}</h3>
+                  </div>
+                  <p class="text-xs text-neutral-600 leading-relaxed">${launchBike.tagline}</p>
+                  <div class="flex items-center gap-2 text-xs">
+                    <span class="text-neutral-500">Color:</span>
+                    ${launchBike.colors.map(c => `
+                      <button type="button" onclick="state.selectedColor='${c.name}'; render();" title="${c.name}" class="w-4 h-4 rounded-full border-2 ${state.selectedColor===c.name ? 'border-[#C8242B] scale-110' : 'border-neutral-300'}" style="background-color:${c.hex}"></button>
+                    `).join("")}
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <span class="text-neutral-500 mr-1">Sizes:</span>
+                    ${launchBike.sizes.map(sz => `
+                      <button type="button" onclick="state.selectedSize='${sz}'; render();" class="px-2 py-0.5 rounded border ${state.selectedSize===sz ? 'border-[#C8242B] text-[#C8242B] font-semibold bg-red-50' : 'border-neutral-300 text-neutral-600'}">${sz}</button>
+                    `).join("")}
+                  </div>
+                  <button type="button" onclick="navigate('product-detail', {slug:'${launchBike.slug}'})" class="ucc-btn-red text-xs font-semibold px-5 py-2 rounded-full inline-flex items-center gap-2">
+                    View Details <span>&rarr;</span>
+                  </button>
+                </div>
+
+                <div class="hidden sm:flex flex-col items-center gap-2 text-[11px] font-bold text-neutral-400">
+                  <button type="button" onclick="state.launchIndex=(state.launchIndex+2)%3; render();" class="hover:text-neutral-900">&uarr;</button>
+                  ${[0,1,2].map(i => `<button type="button" onclick="state.launchIndex=${i}; render();" class="${state.launchIndex===i ? 'text-[#C8242B]' : ''}">0${i+1}</button>`).join("")}
+                  <button type="button" onclick="state.launchIndex=(state.launchIndex+1)%3; render();" class="hover:text-neutral-900">&darr;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Equipment Category -->
+        <section class="py-14 bg-white">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-xl font-bold mb-8">Equipment Category</h2>
+            <div class="equipment-wave py-4">
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                ${EQUIPMENT.map(eq => `
+                  <div class="relative rounded-xl overflow-hidden h-56 group shadow-md">
+                    <img src="${eq.image}" alt="${eq.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                    <div class="absolute inset-0 bg-black/45 flex flex-col items-center justify-center p-4 text-center">
+                      <h3 class="text-white text-xs sm:text-sm font-bold tracking-wider uppercase mb-3">${eq.name}</h3>
+                      <button type="button" onclick="navigate('equipment')" class="bg-white/95 hover:bg-white text-[#181818] text-[11px] font-semibold px-4 py-1.5 rounded-full transition">View Details</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+            <p class="text-center text-xs font-semibold text-neutral-700 mt-6">UCC Cycling World &mdash; Craftsmanship Defines Professional Riding</p>
+          </div>
+        </section>
+
+        <!-- Ride Beyond Boundaries + News Updates -->
+        <section class="py-14 bg-[#F7F7F8]">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-6">
+              <p class="font-display text-2xl sm:text-4xl font-bold tracking-widest text-neutral-200 uppercase select-none">RIDE BEYOND BOUNDARIES</p>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 -mt-3">
+                <img src="${ASSETS.peloton}" alt="Peloton" class="h-24 w-full object-cover rounded-lg shadow-sm" />
+                <img src="${ASSETS.hero}" alt="Cockpit" class="h-24 w-full object-cover rounded-lg shadow-sm" />
+                <img src="${ASSETS.mtb}" alt="Trail" class="h-24 w-full object-cover rounded-lg shadow-sm" />
+                <img src="${ASSETS.shockwave}" alt="Road" class="h-24 w-full object-cover rounded-lg shadow-sm" />
+                <img src="${ASSETS.gallop}" alt="Gravel" class="h-24 w-full object-cover rounded-lg shadow-sm hidden sm:block" />
+              </div>
+            </div>
+
+            <div class="mt-12">
+              <h2 class="text-xl font-bold mb-6">News Updates</h2>
+              <div class="divide-y divide-neutral-200 bg-white rounded-xl border border-neutral-200 px-6">
+                ${NEWS.map(n => `
+                  <div class="py-5 flex flex-col sm:flex-row sm:items-center gap-5">
+                    <span class="hidden sm:block text-[10px] font-bold tracking-widest text-neutral-400 uppercase -rotate-90 w-8 text-center">${n.tag}</span>
+                    <img src="${n.image}" alt="${n.title}" class="w-full sm:w-36 h-24 object-cover rounded-lg shrink-0" />
+                    <div class="flex-1 space-y-1.5">
+                      <h3 class="text-sm font-bold text-neutral-900">${n.title}</h3>
+                      <p class="text-[11px] text-neutral-500">${n.date}</p>
+                      <button type="button" onclick="navigate('news-detail', {slug:'${n.slug}'})" class="text-[11px] font-semibold border border-neutral-300 hover:border-[#C8242B] hover:text-[#C8242B] px-3 py-1 rounded transition">
+                        View Details &rarr;
+                      </button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Always Passion on the Ride -->
+        <section class="py-16 skyline-bg">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-xl sm:text-2xl font-bold mb-10">Always Passion on the Ride</h2>
+            <div class="grid grid-cols-2 gap-8 sm:gap-12 text-left max-w-2xl mx-auto">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-full bg-red-50 text-[#C8242B] flex items-center justify-center shrink-0"><i data-lucide="globe" class="w-5 h-5"></i></div>
+                <div>
+                  <div class="font-display text-2xl sm:text-3xl font-bold">2,860,000,000 <span class="text-xs font-normal text-neutral-500">KM</span></div>
+                  <p class="text-[11px] text-neutral-500">Global Cumulative Riding Distance</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-full bg-red-50 text-[#C8242B] flex items-center justify-center shrink-0"><i data-lucide="bike" class="w-5 h-5"></i></div>
+                <div>
+                  <div class="font-display text-2xl sm:text-3xl font-bold">862,000</div>
+                  <p class="text-[11px] text-neutral-500">Active UCC Riders Today</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-full bg-red-50 text-[#C8242B] flex items-center justify-center shrink-0"><i data-lucide="leaf" class="w-5 h-5"></i></div>
+                <div>
+                  <div class="font-display text-2xl sm:text-3xl font-bold">6,820,000,000 <span class="text-xs font-normal text-neutral-500">KG</span></div>
+                  <p class="text-[11px] text-neutral-500">Cumulative Carbon Reduction</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-full bg-red-50 text-[#C8242B] flex items-center justify-center shrink-0"><i data-lucide="trees" class="w-5 h-5"></i></div>
+                <div>
+                  <div class="font-display text-2xl sm:text-3xl font-bold">310,000,000</div>
+                  <p class="text-[11px] text-neutral-500">Equivalent Trees Planted</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAbout() {
+      const milestone = TIMELINE.find(m => m.year === state.timelineYear) || TIMELINE[3];
+      return `
+        <section class="relative h-64 sm:h-80 bg-neutral-900 overflow-hidden">
+          <img src="${ASSETS.peloton}" alt="About UCC" class="w-full h-full object-cover opacity-75" />
+          <div class="absolute inset-0 bg-black/45 flex items-center">
+            <div class="max-w-6xl mx-auto px-6 w-full">
+              <h1 class="font-display text-4xl sm:text-5xl font-bold text-white uppercase">ABOUT UCC</h1>
+              <p class="text-xs sm:text-sm text-neutral-200 mt-2">More Than Bikes, Making Cycling a Passion for Life</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="py-14 bg-white">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <h2 class="text-xl font-bold">&mdash; About UCC</h2>
+              <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">UCC / UNITED CYCLE GmbH is a German premium performance bicycle manufacturer with over 35 years of heritage in road, gravel, and mountain bike engineering. Combining international race-team R&amp;D with automated German manufacturing standards, our Munich and European facilities deliver precision-built frames to 36 countries worldwide.</p>
+              <div class="grid grid-cols-3 gap-4 pt-2 border-t border-neutral-200">
+                <div><div class="font-display text-2xl font-bold">1990 <span class="text-[10px] text-[#C8242B]">EST.</span></div><p class="text-[11px] text-neutral-500">Founded</p></div>
+                <div><div class="font-display text-2xl font-bold">300,000</div><p class="text-[11px] text-neutral-500">Annual Output</p></div>
+                <div><div class="font-display text-2xl font-bold">36</div><p class="text-[11px] text-neutral-500">Countries Served</p></div>
+              </div>
+            </div>
+            <div class="lg:col-span-6">
+              <img src="${ASSETS.hero}" alt="UCC Facility" class="rounded-xl shadow-md w-full h-64 object-cover" />
+            </div>
+          </div>
+        </section>
+
+        <section class="py-14 bg-[#F7F7F8]">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-xl font-bold mb-6">Main Business</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="bg-white rounded-xl border border-neutral-200 p-4 space-y-3">
+                <h3 class="text-xs font-bold">R&amp;D &amp; Manufacturing System</h3>
+                <p class="text-[11px] text-neutral-500">Robotic frame welding, hydroforming, and carbon layup labs.</p>
+                <img src="${ASSETS.hero}" alt="R&D" class="h-28 w-full object-cover rounded-lg" />
+              </div>
+              <div class="bg-white rounded-xl border border-neutral-200 p-4 space-y-3">
+                <h3 class="text-xs font-bold">International OEM Services</h3>
+                <p class="text-[11px] text-neutral-500">Full-process German engineering and precision assembly for global brands.</p>
+                <img src="${ASSETS.gallop}" alt="OEM" class="h-28 w-full object-cover rounded-lg" />
+              </div>
+              <div class="bg-white rounded-xl border border-neutral-200 p-4 space-y-3">
+                <h3 class="text-xs font-bold">Brand Retail Network</h3>
+                <p class="text-[11px] text-neutral-500">Flagship experience boutiques and authorized dealers across Europe.</p>
+                <img src="${ASSETS.shockwave}" alt="Retail" class="h-28 w-full object-cover rounded-lg" />
+              </div>
+              <div class="bg-white rounded-xl border border-neutral-200 p-4 space-y-3">
+                <h3 class="text-xs font-bold">Pro Racing Products</h3>
+                <p class="text-[11px] text-neutral-500">Championship-proven road and XC frames built for elite competition.</p>
+                <img src="${ASSETS.peloton}" alt="Pro Racing" class="h-28 w-full object-cover rounded-lg" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="py-14 mountain-bg">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-xl font-bold mb-8">Enterprise History</h2>
+            <div class="bg-white rounded-xl border border-neutral-200 p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center shadow-sm">
+              <div class="md:col-span-7 space-y-2">
+                <div class="font-display text-4xl font-bold text-[#C8242B]">${milestone.year}</div>
+                <h3 class="text-sm font-bold">${milestone.title}</h3>
+                <p class="text-xs text-neutral-600 leading-relaxed">${milestone.desc}</p>
+              </div>
+              <div class="md:col-span-5">
+                <img src="${milestone.image}" alt="${milestone.year}" class="h-36 w-full object-cover rounded-lg" />
+              </div>
+            </div>
+            <div class="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-[#C8242B]/40 pt-4">
+              ${TIMELINE.map(m => `
+                <button type="button" onclick="state.timelineYear=${m.year}; render();" class="flex flex-col items-center gap-1 group">
+                  <span class="w-3 h-3 rounded-full transition ${state.timelineYear===m.year ? 'bg-[#C8242B] ring-4 ring-red-100 scale-125' : 'bg-red-300 group-hover:bg-[#C8242B]'}"></span>
+                  <span class="text-[11px] font-bold ${state.timelineYear===m.year ? 'text-[#C8242B]' : 'text-neutral-500'}">${m.year}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+
+        <section class="py-14 bg-white">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div>
+              <h2 class="text-xl font-bold mb-6">Famous Events</h2>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="border border-neutral-200 rounded-xl overflow-hidden">
+                  <img src="${ASSETS.peloton}" alt="Bavarian Alpine Tour" class="h-36 w-full object-cover" />
+                  <div class="p-4 space-y-2">
+                    <h3 class="text-xs font-bold">2024 Bavarian Alpine Tour</h3>
+                    <p class="text-[11px] text-neutral-500">5-stage international mountain race across Garmisch and Oberstdorf featuring UCC factory riders.</p>
+                    <button type="button" onclick="navigate('club')" class="text-[11px] text-[#C8242B] font-semibold">View Details &rarr;</button>
+                  </div>
+                </div>
+                <div class="border border-neutral-200 rounded-xl overflow-hidden">
+                  <img src="${ASSETS.hero}" alt="Berlin Urban Criterium" class="h-36 w-full object-cover" />
+                  <div class="p-4 space-y-2">
+                    <h3 class="text-xs font-bold">Berlin Urban Criterium</h3>
+                    <p class="text-[11px] text-neutral-500">High-speed nocturnal street circuit through central Berlin with 1,200 registered racers.</p>
+                    <button type="button" onclick="navigate('club')" class="text-[11px] text-[#C8242B] font-semibold">View Details &rarr;</button>
+                  </div>
+                </div>
+                <div class="border border-neutral-200 rounded-xl overflow-hidden">
+                  <img src="${ASSETS.mtb}" alt="Black Forest Gravel Marathon" class="h-36 w-full object-cover" />
+                  <div class="p-4 space-y-2">
+                    <h3 class="text-xs font-bold">Black Forest Gravel Marathon</h3>
+                    <p class="text-[11px] text-neutral-500">140 km endurance gravel challenge through Baden-Württemberg's iconic pine climbs.</p>
+                    <button type="button" onclick="navigate('club')" class="text-[11px] text-[#C8242B] font-semibold">View Details &rarr;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#F7F7F8] rounded-2xl p-6 sm:p-8">
+              <div class="lg:col-span-6 space-y-4">
+                <h2 class="text-xl font-bold">German Market Layout</h2>
+                <div class="space-y-3 text-xs">
+                  <div><strong class="text-[#C8242B]">&bull; South Germany (Munich)</strong><p class="text-neutral-600">Flagship R&amp;D, Alpine Testing Center &amp; Retail Hub</p></div>
+                  <div><strong class="text-[#C8242B]">&bull; West Germany (Cologne/Düsseldorf)</strong><p class="text-neutral-600">Brand Experience Stores &amp; Dealer Network</p></div>
+                  <div><strong class="text-[#C8242B]">&bull; North Germany (Hamburg)</strong><p class="text-neutral-600">European Logistics, Distribution &amp; E-Bike Center</p></div>
+                  <div><strong class="text-[#C8242B]">&bull; East Germany (Berlin)</strong><p class="text-neutral-600">Urban Mobility Hub &amp; Community Riding Club</p></div>
+                </div>
+              </div>
+              <div class="lg:col-span-6 bg-white rounded-xl border border-neutral-200 p-4">
+                <svg viewBox="0 0 300 260" class="w-full h-56">
+                  <path d="M120,20 L185,30 L220,75 L235,140 L205,215 L155,240 L100,230 L75,180 L65,115 L90,55 Z" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+                  <circle cx="135" cy="52" r="5" fill="#C8242B"/><text x="145" y="55" font-size="10" fill="#181818" font-weight="600">Hamburg</text>
+                  <circle cx="205" cy="88" r="5" fill="#C8242B"/><text x="214" y="92" font-size="10" fill="#181818" font-weight="600">Berlin</text>
+                  <circle cx="88" cy="128" r="5" fill="#C8242B"/><text x="98" y="132" font-size="10" fill="#181818" font-weight="600">Cologne</text>
+                  <circle cx="122" cy="158" r="4" fill="#6B7280"/><text x="131" y="162" font-size="9" fill="#4B5563">Frankfurt</text>
+                  <circle cx="172" cy="212" r="7" fill="#C8242B"/><text x="183" y="216" font-size="11" fill="#C8242B" font-weight="700">Munich (HQ)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderProducts() {
+      const filtered = state.productFilter === "all"
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category_slug === state.productFilter);
+
+      return `
+        <section class="bg-[#F7F7F8] border-b border-neutral-200 py-10">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-[11px] font-bold tracking-widest text-[#C8242B] uppercase">UCC / UNITED CYCLE</p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">PRODUCT CENTER</h1>
+          </div>
+        </section>
+
+        <section class="py-12 bg-white">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <h2 class="text-xl font-bold">FIND YOUR NEXT RIDE</h2>
+                <p class="text-xs text-neutral-600 mt-1">Explore the UCC collection. Compare the ride, discover the details, and ask us for help choosing.</p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs">
+                ${[
+                  { id: "all", label: "All Bicycles" },
+                  { id: "mountain", label: "Mountain Bikes" },
+                  { id: "road", label: "Road Bikes" },
+                  { id: "gravel", label: "Gravel Series" }
+                ].map(f => `
+                  <button type="button" onclick="state.productFilter='${f.id}'; render();" class="px-3.5 py-1.5 rounded border transition ${state.productFilter===f.id ? 'bg-[#C8242B] text-white border-[#C8242B]' : 'border-neutral-300 text-neutral-700 hover:border-neutral-900'}">${f.label}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              ${filtered.map(p => `
+                <div class="border border-neutral-200 rounded-xl p-5 flex flex-col justify-between hover:shadow-md transition">
+                  <div>
+                    <div class="bg-[#F7F7F8] rounded-lg p-4 h-48 flex items-center justify-center mb-4">
+                      <img src="${p.image}" alt="${p.name}" class="max-h-full w-auto object-contain" />
+                    </div>
+                    <p class="text-[11px] text-neutral-500 font-medium">${p.category}</p>
+                    <h3 class="text-lg font-bold mt-0.5">${p.name}</h3>
+                    <p class="text-xs font-bold text-[#C8242B] mt-1">From ${formatEur(p.price_eur)}</p>
+                  </div>
+                  <div class="pt-4">
+                    <button type="button" onclick="navigate('product-detail', {slug:'${p.slug}'})" class="ucc-btn-red text-xs font-semibold px-4 py-2 rounded">View bike</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="button" onclick="navigate('equipment')" class="border border-neutral-300 hover:border-neutral-900 text-xs font-medium px-4 py-2 rounded">Explore equipment</button>
+              <button type="button" onclick="navigate('help')" class="border border-neutral-300 hover:border-neutral-900 text-xs font-medium px-4 py-2 rounded">Get sizing advice</button>
+              <button type="button" onclick="navigate('contact')" class="border border-neutral-300 hover:border-neutral-900 text-xs font-medium px-4 py-2 rounded">Find a dealer</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderProductDetail() {
+      const p = PRODUCTS.find(x => x.slug === state.params.slug) || PRODUCTS[0];
+      if (!p.colors.some(c => c.name === state.selectedColor)) state.selectedColor = p.colors[0].name;
+
+      return `
+        <section class="bg-[#F7F7F8] border-b border-neutral-200 py-8">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-[11px] font-bold tracking-widest text-[#C8242B] uppercase">UCC / UNITED CYCLE</p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">${p.name}</h1>
+          </div>
+        </section>
+
+        <section class="py-10 bg-white">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <button type="button" onclick="navigate('products')" class="text-xs font-medium border border-neutral-300 px-3 py-1.5 rounded hover:bg-neutral-50">&larr; All bicycles</button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div class="lg:col-span-7 bg-[#F7F7F8] rounded-xl p-6 border border-neutral-200 flex items-center justify-center">
+                <img src="${p.image}" alt="${p.name}" class="max-h-96 w-auto object-contain" />
+              </div>
+
+              <div class="lg:col-span-5 bg-[#F7F7F8] rounded-xl p-6 border border-neutral-200 space-y-5">
+                <div>
+                  <p class="text-[11px] font-bold tracking-widest text-[#C8242B] uppercase">${p.category}</p>
+                  <h2 class="text-2xl font-bold mt-1">${p.name}</h2>
+                  <p class="text-lg font-bold text-[#C8242B] mt-1">From ${formatEur(p.price_eur)}</p>
+                </div>
+                <p class="text-xs text-neutral-600 leading-relaxed">${p.description}</p>
+
+                <div class="space-y-3 pt-2 border-t border-neutral-200">
+                  <div class="flex items-center gap-2 text-xs">
+                    <span class="font-semibold text-neutral-700">Color:</span>
+                    ${p.colors.map(c => `
+                      <button type="button" onclick="state.selectedColor='${c.name}'; render();" class="px-2.5 py-1 rounded border text-[11px] ${state.selectedColor===c.name ? 'border-[#C8242B] bg-white font-semibold text-[#C8242B]' : 'border-neutral-300 text-neutral-600'}">${c.name}</button>
+                    `).join("")}
+                  </div>
+                  <div class="flex items-center gap-2 text-xs">
+                    <span class="font-semibold text-neutral-700">Size:</span>
+                    ${p.sizes.map(sz => `
+                      <button type="button" onclick="state.selectedSize='${sz}'; render();" class="px-2.5 py-1 rounded border text-[11px] ${state.selectedSize===sz ? 'border-[#C8242B] bg-white font-semibold text-[#C8242B]' : 'border-neutral-300 text-neutral-600'}">${sz}</button>
+                    `).join("")}
+                  </div>
+                  <p class="text-[11px] text-neutral-500">Selected configuration: <strong>${state.selectedSize} &middot; ${state.selectedColor}</strong></p>
+                </div>
+
+                <div class="flex flex-wrap gap-3 pt-1">
+                  <button type="button" onclick="addToCart('${p.slug}', '${state.selectedColor}', '${state.selectedSize}')" class="ucc-btn-red text-xs font-semibold px-5 py-2.5 rounded">
+                    Add to cart &middot; ${formatEur(p.price_eur)}
+                  </button>
+                  <button type="button" onclick="navigate('contact', {topic:'Product advice: ${p.name}'})" class="border border-neutral-300 bg-white hover:border-neutral-900 text-xs font-semibold px-4 py-2.5 rounded">
+                    Ask about this bike
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Technical Specs -->
+            <div class="border border-neutral-200 rounded-xl p-6">
+              <h3 class="text-sm font-bold mb-4">Technical Specification</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                ${Object.entries(p.specs).map(([k, v]) => `
+                  <div class="bg-[#F7F7F8] p-3 rounded-lg">
+                    <div class="text-[10px] uppercase tracking-wider text-neutral-500 font-semibold">${k}</div>
+                    <div class="font-medium mt-0.5">${v}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="bg-[#F7F7F8] p-5 rounded-xl border border-neutral-200">
+                <h4 class="text-xs font-bold">Find your fit</h4>
+                <p class="text-[11px] text-neutral-600 mt-1">Use the sizing guide, then confirm your fit with an authorized dealer.</p>
+              </div>
+              <div class="bg-[#F7F7F8] p-5 rounded-xl border border-neutral-200">
+                <h4 class="text-xs font-bold">Check availability</h4>
+                <p class="text-[11px] text-neutral-600 mt-1">Final specifications and local availability are confirmed by UCC.</p>
+              </div>
+              <div class="bg-[#F7F7F8] p-5 rounded-xl border border-neutral-200">
+                <h4 class="text-xs font-bold">Keep riding</h4>
+                <p class="text-[11px] text-neutral-600 mt-1">Find warranty guidance and after-sales help in the help center.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderEquipment() {
+      return `
+        <section class="bg-[#F7F7F8] border-b border-neutral-200 py-10">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-[11px] font-bold tracking-widest text-[#C8242B] uppercase">UCC / UNITED CYCLE</p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">EQUIPMENT</h1>
+          </div>
+        </section>
+        <section class="py-12 bg-white">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div>
+              <h2 class="text-xl font-bold">READY FOR EVERY RIDE</h2>
+              <p class="text-xs text-neutral-600 mt-1">Explore equipment categories and ask UCC for product recommendations and availability.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${EQUIPMENT.map(eq => `
+                <div class="border border-neutral-200 rounded-xl overflow-hidden flex flex-col justify-between">
+                  <div>
+                    <img src="${eq.image}" alt="${eq.name}" class="h-44 w-full object-cover" />
+                    <div class="p-4 space-y-1.5">
+                      <h3 class="text-sm font-bold">${eq.name}</h3>
+                      <p class="text-[11px] text-neutral-600">${eq.subtitle}</p>
+                    </div>
+                  </div>
+                  <div class="p-4 pt-0">
+                    <button type="button" onclick="navigate('contact', {topic:'Equipment enquiry: ${eq.name}'})" class="ucc-btn-red text-xs font-semibold px-4 py-1.5 rounded">Enquire</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            <button type="button" onclick="navigate('products')" class="border border-neutral-300 text-xs font-medium px-4 py-2 rounded hover:bg-neutral-50">Back to bicycles</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderNews() {
+      return `
+        <section class="bg-[#F7F7F8] border-b border-neutral-200 py-10">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-[11px] font-bold tracking-widest text-[#C8242B] uppercase">UCC / UNITED CYCLE</p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">NEWS &amp; MEDIA</h1>
+          </div>
+        </section>
+        <section class="py-12 bg-white">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div>
+              <h2 class="text-xl font-bold">STORIES FROM THE RIDE</h2>
+              <p class="text-xs text-neutral-600 mt-1">Product stories, riding perspectives and updates from UCC.</p>
+            </div>
+            <div class="space-y-6">
+              ${NEWS.map(n => `
+                <div class="border border-neutral-200 rounded-xl p-5 flex flex-col sm:flex-row gap-6 items-center">
+                  <img src="${n.image}" alt="${n.title}" class="w-full sm:w-56 h-36 object-cover rounded-lg shrink-0" />
+                  <div class="space-y-2 flex-1">
+                    <p class="text-[11px] font-bold text-[#C8242B]">${n.date} / ${n.tag}</p>
+                    <h3 class="text-lg font-bold">${n.title}</h3>
+                    <p class="text-xs text-neutral-600">${n.summary}</p>
+                    <button type="button" onclick="navigate('news-detail', {slug:'${n.slug}'})" class="ucc-btn-red text-xs font-semibold px-4 py-2 rounded">Read story</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            <button type="button" onclick="navigate('club')" class="border border-neutral-300 text-xs font-medium px-4 py-2 rounded hover:bg-neutral-50">Explore the riding club</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderNewsDetail() {
+      const n = NEWS.find(x => x.slug === state.params.slug) || NEWS[0];
+      return `
+        <section class="bg-[#F7F7F8] border-b border-neutral-200 py-10">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-[11px] font-bold tracking-widest text-[#C8242B] uppercase">UCC / UNITED CYCLE</p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">${n.title}</h1>
+          </div>
+        </section>
+        <section class="py-10 bg-white">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <button type="button" onclick="navigate('news')" class="text-xs font-medium border border-neutral-300 px-3 py-1.5 rounded hover:bg-neutral-50">&larr; News &amp; media</button>
+            <img src="${n.image}" alt="${n.title}" class="w-full h-72 object-cover rounded-xl shadow-sm" />
+            <p class="text-xs font-bold text-[#C8242B]">${n.date} / UCC JOURNAL</p>
+            <div class="space-y-4">
+              <h2 class="text-lg font-bold">${n.leadHeading}</h2>
+              <p class="text-sm text-neutral-700 leading-relaxed">${n.leadBody}</p>
+              <h3 class="text-base font-bold pt-2">${n.secHeading}</h3>
+              <p class="text-sm text-neutral-700 leading-relaxed">${n.secBody}</p>
+            </div>
+            <div class="flex gap-3 pt-4">
+              <button type="button" onclick="navigate('products')" class="ucc-btn-red text-xs font-semibold px-4 py-2 rounded">Browse bicycles</button>
+              <button type="button" onclick="navigate('contact', {topic:'Question about: ${n.title}'})" class="border border-neutral-300 text-xs font-semibold px-4 py-2 rounded">Ask a question</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTechnology() {
+      return `
+        <section class="bg-[#F7F7F8] border-b border-neutral-200 py-10">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-[11px] font-bold tracking-widest text-[#C8242B] uppercase">UCC / UNITED CYCLE</p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">TECHNOLOGY</h1>
+          </div>
+        </section>
+        <section class="py-12 bg-white">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <h2 class="text-xl font-bold">ENGINEERED FOR THE RIDE</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#F7F7F8] p-6 rounded-2xl border border-neutral-200">
+              <img src="${ASSETS.peloton}" alt="Engineering" class="lg:col-span-6 h-60 w-full object-cover rounded-xl" />
+              <div class="lg:col-span-6 space-y-3">
+                <h3 class="text-lg font-bold">From development to the road</h3>
+                <p class="text-xs sm:text-sm text-neutral-600">Robotic frame welding, hydroforming, and carbon layup labs. Full-process German engineering and precision assembly for global brands.</p>
+                <button type="button" onclick="navigate('contact', {topic:'OEM partnerships'})" class="ucc-btn-red text-xs font-semibold px-4 py-2 rounded">Discuss OEM services</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="border border-neutral-200 rounded-xl p-5 border-t-4 border-t-[#C8242B]">
+                <h4 class="text-sm font-bold">Front fork stabilization</h4>
+                <p class="text-xs text-neutral-600 mt-2">Tapered carbon steerers absorb cobblestone vibration without sacrificing steering precision.</p>
+              </div>
+              <div class="border border-neutral-200 rounded-xl p-5 border-t-4 border-t-[#C8242B]">
+                <h4 class="text-sm font-bold">Alloy forged chainring</h4>
+                <p class="text-xs text-neutral-600 mt-2">CNC-machined hollow crankset delivers crisp power transfer on steep alpine climbs.</p>
+              </div>
+              <div class="border border-neutral-200 rounded-xl p-5 border-t-4 border-t-[#C8242B]">
+                <h4 class="text-sm font-bold">High speed cassette</h4>
+                <p class="text-xs text-neutral-600 mt-2">Wide-ratio 12-speed drivetrain tuned for effortless cadence shifts across all gradients.</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between bg-[#F7F7F8] p-5 rounded-xl">
+              <p class="text-xs text-neutral-600">Technology varies by model. Contact UCC to confirm a specific bicycle's equipment.</p>
+              <button type="button" onclick="navigate('products')" class="border border-neutral-300 bg-white text-xs font-semibold px-4 py-2 rounded">Explore bicycles</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    async function handleEnquirySubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const payload = {
+        topic: form.topic.value,
+        name: form.name.value,
+        email: form.email.value,
+        city_country: form.city_country.value,
+        message: form.message.value
+      };
+      let entry = { ...payload, reference: "UCC-ENQ-" + String(state.enquiries.length + 1).padStart(4, "0") };
+      try {
+        if (window.location.protocol.startsWith("http")) {
+          const res = await fetch("/api/enquiries", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) entry = await res.json();
+        }
+      } catch (_) {}
+      state.enquiries.unshift(entry);
+      state.lastEnquiry = entry;
+      navigate("contact-received");
+    }
+
+    function renderContact() {
+      const preTopic = state.params.topic || "Product advice / dealer enquiry";
+      return `
+        <section class="bg-[#F7F7F8] border-b border-neutral-200 py-10">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-[11px] font-bold tracking-widest text-[#C8242B] uppercase">UCC / UNITED CYCLE</p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">CONTACT &amp; DEALERS</h1>
+          </div>
+        </section>
+        <section class="py-12 bg-white">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div>
+              <h2 class="text-xl font-bold">LET'S TALK CYCLING</h2>
+              <p class="text-xs text-neutral-600 mt-1">Product advice, dealer support, OEM partnerships or your next ride. Start the conversation with UCC.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <form onsubmit="handleEnquirySubmit(event)" class="lg:col-span-7 bg-[#F7F7F8] border border-neutral-200 rounded-xl p-6 space-y-4">
+                <h3 class="text-sm font-bold">Send an enquiry</h3>
+                <div>
+                  <label class="block text-[11px] font-semibold text-neutral-600 mb-1">Topic</label>
+                  <input name="topic" required value="${preTopic}" class="w-full text-xs bg-white border border-neutral-300 rounded px-3 py-2" />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-neutral-600 mb-1">Name</label>
+                    <input name="name" required value="Alex Rider" class="w-full text-xs bg-white border border-neutral-300 rounded px-3 py-2" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-neutral-600 mb-1">Email</label>
+                    <input name="email" type="email" required value="alex@example.com" class="w-full text-xs bg-white border border-neutral-300 rounded px-3 py-2" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-neutral-600 mb-1">City / country</label>
+                  <input name="city_country" required value="Munich, Germany" class="w-full text-xs bg-white border border-neutral-300 rounded px-3 py-2" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-neutral-600 mb-1">Message</label>
+                  <textarea name="message" rows="3" required class="w-full text-xs bg-white border border-neutral-300 rounded px-3 py-2">I'm interested in a UCC bicycle. Please help me confirm the right fit and local availability.</textarea>
+                </div>
+                <button type="submit" class="ucc-btn-red text-xs font-semibold px-5 py-2.5 rounded">Send enquiry</button>
+              </form>
+
+              <div class="lg:col-span-5 space-y-5">
+                <div class="border border-neutral-200 rounded-xl p-5 space-y-3 text-xs">
+                  <h3 class="text-sm font-bold">Contact UCC directly</h3>
+                  <div><span class="text-neutral-500">General enquiries:</span> <strong class="block">info@uccbikes.de</strong></div>
+                  <div><span class="text-neutral-500">OEM partnerships:</span> <strong class="block">oem@uccbikes.de</strong></div>
+                </div>
+                <div class="border border-neutral-200 rounded-xl p-5 space-y-2 text-xs">
+                  <h3 class="text-sm font-bold">German hubs</h3>
+                  <p class="text-neutral-600">&bull; Munich R&amp;D, Alpine Testing Center &amp; Retail Hub</p>
+                  <p class="text-neutral-600">&bull; Hamburg Logistics, Distribution &amp; E-Bike Center</p>
+                  <p class="text-neutral-600">&bull; Cologne / Düsseldorf Experience Stores &amp; Dealer Network</p>
+                  <p class="text-neutral-600">&bull; Berlin Urban Mobility &amp; Community Riding</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContactReceived() {
+      const enq = state.lastEnquiry || { reference: "UCC-ENQ-0001", email: "alex@example.com" };
+      return `
+        <section class="bg-[#F7F7F8] border-b border-neutral-200 py-10">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-[11px] font-bold tracking-widest text-[#C8242B] uppercase">UCC / UNITED CYCLE</p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">REQUEST RECEIVED</h1>
+          </div>
+        </section>
+        <section class="py-14 bg-white">
+          <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="bg-[#F7F7F8] border border-neutral-200 rounded-xl p-6 space-y-3">
+              <h2 class="text-lg font-bold">THANK YOU FOR GETTING IN TOUCH</h2>
+              <p class="text-xs text-neutral-600">Your enquiry (${enq.reference}) has been received for <strong>${enq.email}</strong>.</p>
+              <div class="pt-2">
+                <h3 class="text-xs font-bold">What happens next?</h3>
+                <p class="text-xs text-neutral-600 mt-1">The UCC team reviews your enquiry and helps with product, dealer or service information. Keep your model name and any relevant details ready.</p>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <button type="button" onclick="navigate('products')" class="ucc-btn-red text-xs font-semibold px-4 py-2 rounded">Continue exploring</button>
+              <button type="button" onclick="navigate('contact')" class="border border-neutral-300 text-xs font-semibold px-4 py-2 rounded">Back to contact</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderHelp() {
+      const topics = [
+        { title: "Sizing guide", body: "Start with your height, inseam and preferred riding position. Bicycle geometry varies by model; ask a UCC dealer to confirm the right fit before purchase." },
+        { title: "Warranty & service", body: "Keep your proof of purchase and bicycle identification details. Contact UCC with the model, purchase date, dealer and a description of the issue to confirm the applicable warranty and next steps." },
+        { title: "Availability & buying", body: "Use Product center to explore the collection. Contact UCC for the current specification, local availability, delivery options and final pricing." },
+        { title: "Caring for your bike", body: "Check brakes and tyres before riding. Follow the instructions supplied with your bicycle and have servicing carried out by a qualified mechanic." }
+      ];
+      return `
+        <section class="bg-[#F7F7F8] border-b border-neutral-200 py-10">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-[11px] font-bold tracking-widest text-[#C8242B] uppercase">UCC / UNITED CYCLE</p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">HELP CENTER</h1>
+          </div>
+        </section>
+        <section class="py-12 bg-white">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div>
+              <h2 class="text-xl font-bold">HOW CAN I HELP?</h2>
+              <p class="text-xs text-neutral-600 mt-1">Practical guidance before and after your ride.</p>
+            </div>
+            <div class="space-y-4">
+              ${topics.map(t => `
+                <div class="border border-neutral-200 rounded-xl p-5">
+                  <h3 class="text-sm font-bold">${t.title}</h3>
+                  <p class="text-xs text-neutral-600 mt-1.5 leading-relaxed">${t.body}</p>
+                </div>
+              `).join("")}
+            </div>
+            <button type="button" onclick="navigate('contact')" class="ucc-btn-red text-xs font-semibold px-5 py-2.5 rounded">Contact support</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderClub() {
+      return `
+        <section class="bg-[#F7F7F8] border-b border-neutral-200 py-10">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-[11px] font-bold tracking-widest text-[#C8242B] uppercase">UCC / UNITED CYCLE</p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">RIDING CLUB</h1>
+          </div>
+        </section>
+        <section class="py-12 bg-white">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-6 space-y-2">
+                <h2 class="text-xl font-bold">RIDE BEYOND BOUNDARIES</h2>
+                <p class="text-xs text-neutral-600">Interested in Munich Peloton or Berlin Club? Contact UCC for current rides, joining information and local contacts.</p>
+              </div>
+              <img src="${ASSETS.peloton}" alt="UCC Riding Club" class="lg:col-span-6 h-52 w-full object-cover rounded-xl" />
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="border border-neutral-200 rounded-xl p-6 space-y-3">
+                <h3 class="text-base font-bold">Munich Peloton</h3>
+                <p class="text-xs text-neutral-500">South Germany / Munich &mdash; Alpine riding and the UCC community.</p>
+                <button type="button" onclick="navigate('contact', {topic:'Join Munich Peloton'})" class="ucc-btn-red text-xs font-semibold px-4 py-2 rounded">Ask about joining</button>
+              </div>
+              <div class="border border-neutral-200 rounded-xl p-6 space-y-3">
+                <h3 class="text-base font-bold">Berlin Club</h3>
+                <p class="text-xs text-neutral-500">East Germany / Berlin &mdash; Urban mobility and community riding.</p>
+                <button type="button" onclick="navigate('contact', {topic:'Join Berlin Club'})" class="ucc-btn-red text-xs font-semibold px-4 py-2 rounded">Ask about joining</button>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-base font-bold mb-4">From the UCC events archive</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="border border-neutral-200 rounded-xl p-4 space-y-2">
+                  <img src="${ASSETS.peloton}" alt="Bavarian Alpine Tour" class="h-32 w-full object-cover rounded-lg" />
+                  <h4 class="text-xs font-bold">2024 Bavarian Alpine Tour</h4>
+                  <p class="text-[11px] text-neutral-600">5-stage international mountain race across Garmisch and Oberstdorf featuring UCC factory riders.</p>
+                </div>
+                <div class="border border-neutral-200 rounded-xl p-4 space-y-2">
+                  <img src="${ASSETS.hero}" alt="Berlin Urban Criterium" class="h-32 w-full object-cover rounded-lg" />
+                  <h4 class="text-xs font-bold">Berlin Urban Criterium</h4>
+                  <p class="text-[11px] text-neutral-600">High-speed nocturnal street circuit through central Berlin with 1,200 registered racers.</p>
+                </div>
+                <div class="border border-neutral-200 rounded-xl p-4 space-y-2">
+                  <img src="${ASSETS.mtb}" alt="Black Forest Gravel Marathon" class="h-32 w-full object-cover rounded-lg" />
+                  <h4 class="text-xs font-bold">Black Forest Gravel Marathon</h4>
+                  <p class="text-[11px] text-neutral-600">140 km endurance gravel challenge through Baden-Württemberg's iconic pine climbs.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSearch() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const matchedProducts = PRODUCTS.filter(p => !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+      const matchedNews = NEWS.filter(n => !q || n.title.toLowerCase().includes(q));
+
+      return `
+        <section class="bg-[#F7F7F8] border-b border-neutral-200 py-10">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-[11px] font-bold tracking-widest text-[#C8242B] uppercase">UCC / UNITED CYCLE</p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">SEARCH</h1>
+          </div>
+        </section>
+        <section class="py-12 bg-white">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="space-y-3">
+              <h2 class="text-xl font-bold">FIND YOUR NEXT RIDE</h2>
+              <div class="flex gap-2">
+                <input type="text" value="${state.searchQuery}" oninput="state.searchQuery=this.value; render();" placeholder="Search UCC bicycles, equipment, or news..." class="flex-1 text-xs border border-neutral-300 rounded px-3 py-2.5" />
+                <button type="button" onclick="render()" class="ucc-btn-red text-xs font-semibold px-5 py-2.5 rounded">Search</button>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-500">Matching Bicycles (${matchedProducts.length})</h3>
+              ${matchedProducts.map(p => `
+                <div class="border border-neutral-200 rounded-lg p-4 flex items-center justify-between">
+                  <div>
+                    <h4 class="text-sm font-bold">${p.name}</h4>
+                    <p class="text-[11px] text-neutral-500">${p.category} &middot; From ${formatEur(p.price_eur)}</p>
+                  </div>
+                  <button type="button" onclick="navigate('product-detail', {slug:'${p.slug}'})" class="border border-neutral-300 hover:border-[#C8242B] text-xs font-semibold px-3 py-1.5 rounded">Open</button>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-500">Suggested Destinations</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="border border-neutral-200 rounded-lg p-4 space-y-2">
+                  <h4 class="text-xs font-bold">Bicycles &amp; equipment</h4>
+                  <p class="text-[11px] text-neutral-500">Explore the UCC product collection.</p>
+                  <button type="button" onclick="navigate('products')" class="text-xs font-semibold text-[#C8242B]">Open &rarr;</button>
+                </div>
+                <div class="border border-neutral-200 rounded-lg p-4 space-y-2">
+                  <h4 class="text-xs font-bold">Sizing &amp; warranty</h4>
+                  <p class="text-[11px] text-neutral-500">Get help before and after purchase.</p>
+                  <button type="button" onclick="navigate('help')" class="text-xs font-semibold text-[#C8242B]">Open &rarr;</button>
+                </div>
+                <div class="border border-neutral-200 rounded-lg p-4 space-y-2">
+                  <h4 class="text-xs font-bold">Contact &amp; dealers</h4>
+                  <p class="text-[11px] text-neutral-500">Ask about products and local availability.</p>
+                  <button type="button" onclick="navigate('contact')" class="text-xs font-semibold text-[#C8242B]">Open &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCart() {
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.quantity, 0);
+      return `
+        <section class="bg-[#F7F7F8] border-b border-neutral-200 py-10">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-[11px] font-bold tracking-widest text-[#C8242B] uppercase">UCC / UNITED CYCLE</p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">YOUR CART</h1>
+            <p class="text-[11px] text-neutral-500 mt-1 font-semibold">01 / CART &mdash; 02 / CHECKOUT &mdash; 03 / CONFIRMATION</p>
+          </div>
+        </section>
+        <section class="py-12 bg-white">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 space-y-4">
+              <h2 class="text-lg font-bold">ONE STEP CLOSER TO YOUR NEXT RIDE</h2>
+              ${state.cart.length === 0 ? `
+                <div class="border border-neutral-200 rounded-xl p-8 text-center space-y-3">
+                  <p class="text-xs text-neutral-500">Your cart is currently empty.</p>
+                  <button type="button" onclick="navigate('products')" class="ucc-btn-red text-xs font-semibold px-4 py-2 rounded">Browse bicycles</button>
+                </div>
+              ` : state.cart.map((item, idx) => `
+                <div class="border border-neutral-200 rounded-xl p-4 flex flex-col sm:flex-row items-center gap-4">
+                  <img src="${item.image}" alt="${item.name}" class="w-28 h-20 object-contain bg-[#F7F7F8] rounded p-1" />
+                  <div class="flex-1">
+                    <h3 class="text-sm font-bold">${item.name}</h3>
+                    <p class="text-[11px] text-neutral-500">${item.color} / ${item.size}</p>
+                    <p class="text-xs font-bold text-[#C8242B] mt-1">${formatEur(item.price)}</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="updateQty(${idx}, -1)" class="w-7 h-7 border border-neutral-300 rounded text-xs font-bold">-</button>
+                    <span class="text-xs font-semibold w-6 text-center">${item.quantity}</span>
+                    <button type="button" onclick="updateQty(${idx}, 1)" class="w-7 h-7 border border-neutral-300 rounded text-xs font-bold">+</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="lg:col-span-5 bg-[#F7F7F8] border border-neutral-200 rounded-xl p-6 space-y-4 h-fit">
+              <h3 class="text-sm font-bold">Order summary</h3>
+              <div class="space-y-2 text-xs border-b border-neutral-200 pb-3">
+                <div class="flex justify-between"><span>Bicycle</span><span>${formatEur(subtotal)}</span></div>
+                <div class="flex justify-between"><span>Dealer collection</span><span>&euro;0.00</span></div>
+              </div>
+              <div class="flex justify-between text-sm font-bold"><span>Total</span><span>${formatEur(subtotal)}</span></div>
+              <div class="flex flex-col gap-2 pt-2">
+                <button type="button" ${state.cart.length===0 ? 'disabled' : ''} onclick="navigate('checkout')" class="ucc-btn-red disabled:opacity-50 text-xs font-semibold py-2.5 rounded text-center">Continue to checkout</button>
+                <button type="button" onclick="navigate('products')" class="border border-neutral-300 bg-white text-xs font-semibold py-2 rounded">Continue browsing</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    async function handleOrderSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.quantity, 0);
+      let order = {
+        reference: "UCC-PREVIEW-" + String(state.orders.length + 1).padStart(3, "0"),
+        full_name: form.full_name.value,
+        email: form.email.value,
+        delivery_method: form.delivery_method.value,
+        items: [...state.cart],
+        total: subtotal
+      };
+      try {
+        if (window.location.protocol.startsWith("http")) {
+          const res = await fetch("/api/orders", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              full_name: form.full_name.value,
+              email: form.email.value,
+              delivery_method: form.delivery_method.value,
+              dealer_hub: "Munich (HQ)",
+              items: state.cart.map(i => ({
+                product_slug: i.slug,
+                product_name: i.name,
+                color: i.color,
+                size: i.size,
+                quantity: i.quantity,
+                unit_price_eur: i.price
+              }))
+            })
+          });
+          if (res.ok) {
+            const saved = await res.json();
+            order.reference = saved.reference;
+            order.total = saved.total_eur;
+          }
+        }
+      } catch (_) {}
+      state.orders.unshift(order);
+      state.lastOrder = order;
+      state.cart = [];
+      saveCart();
+      navigate("order-confirmation");
+    }
+
+    function renderCheckout() {
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.quantity, 0);
+      return `
+        <section class="bg-[#F7F7F8] border-b border-neutral-200 py-10">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-[11px] font-bold tracking-widest text-[#C8242B] uppercase">UCC / UNITED CYCLE</p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">CHECKOUT</h1>
+            <p class="text-[11px] text-neutral-500 mt-1 font-semibold">01 / CART &mdash; 02 / CHECKOUT &mdash; 03 / CONFIRMATION</p>
+          </div>
+        </section>
+        <section class="py-12 bg-white">
+          <form onsubmit="handleOrderSubmit(event)" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="border border-neutral-200 rounded-xl p-5 space-y-3">
+                <h3 class="text-sm font-bold">1. Contact details</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-neutral-600 mb-1">Full name</label>
+                    <input name="full_name" required value="Alex Rider" class="w-full text-xs border border-neutral-300 rounded px-3 py-2" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-neutral-600 mb-1">Email</label>
+                    <input name="email" type="email" required value="alex@example.com" class="w-full text-xs border border-neutral-300 rounded px-3 py-2" />
+                  </div>
+                </div>
+              </div>
+              <div class="border border-neutral-200 rounded-xl p-5 space-y-3">
+                <h3 class="text-sm font-bold">2. Delivery method</h3>
+                <select name="delivery_method" class="w-full text-xs border border-neutral-300 rounded px-3 py-2">
+                  <option value="Dealer collection">Dealer collection (&euro;0.00)</option>
+                  <option value="Munich HQ Pickup">Munich HQ Pickup (&euro;0.00)</option>
+                </select>
+              </div>
+              <div class="border border-neutral-200 rounded-xl p-5 space-y-2">
+                <h3 class="text-sm font-bold">3. Payment</h3>
+                <p class="text-xs text-neutral-600">Payment preview: <strong>Sample card ending 4242</strong>. No real payment is processed.</p>
+              </div>
+            </div>
+            <div class="lg:col-span-5 bg-[#F7F7F8] border border-neutral-200 rounded-xl p-6 space-y-4 h-fit">
+              <h3 class="text-sm font-bold">Order summary</h3>
+              <div class="space-y-2 text-xs border-b border-neutral-200 pb-3">
+                ${state.cart.map(i => `<div class="flex justify-between"><span>${i.name} (${i.size}, x${i.quantity})</span><span>${formatEur(i.price * i.quantity)}</span></div>`).join("")}
+                <div class="flex justify-between"><span>Dealer collection</span><span>&euro;0.00</span></div>
+              </div>
+              <div class="flex justify-between text-sm font-bold"><span>Total</span><span>${formatEur(subtotal)}</span></div>
+              <button type="submit" class="w-full ucc-btn-red text-xs font-semibold py-2.5 rounded">Place demo order &middot; ${formatEur(subtotal)}</button>
+              <button type="button" onclick="navigate('cart')" class="w-full text-xs text-neutral-600 hover:underline">&larr; Back to cart</button>
+            </div>
+          </form>
+        </section>
+      `;
+    }
+
+    function renderOrderConfirmation() {
+      const o = state.lastOrder;
+      return `
+        <section class="bg-[#F7F7F8] border-b border-neutral-200 py-10">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-[11px] font-bold tracking-widest text-[#C8242B] uppercase">UCC / UNITED CYCLE</p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">ORDER CONFIRMATION</h1>
+            <p class="text-[11px] text-neutral-500 mt-1 font-semibold">01 / CART &mdash; 02 / CHECKOUT &mdash; 03 / CONFIRMATION</p>
+          </div>
+        </section>
+        <section class="py-12 bg-white">
+          <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="bg-[#F7F7F8] border border-neutral-200 rounded-xl p-6 space-y-3">
+              <h2 class="text-lg font-bold">YOUR NEXT RIDE IS ON ITS WAY</h2>
+              <p class="text-xs text-neutral-600">Demo reference: <strong>${o.reference}</strong></p>
+              <div class="border-t border-neutral-200 pt-3 text-xs space-y-1">
+                ${o.items.map(i => `<div class="flex justify-between"><span>${i.name} ${i.color} ${i.size} &times; ${i.quantity}</span><span>${formatEur(i.price * i.quantity)}</span></div>`).join("")}
+                <div class="flex justify-between font-bold pt-2"><span>Total</span><span>${formatEur(o.total)}</span></div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" onclick="navigate('products')" class="ucc-btn-red text-xs font-semibold px-4 py-2 rounded">Continue exploring</button>
+              <button type="button" onclick="navigate('contact')" class="border border-neutral-300 text-xs font-semibold px-4 py-2 rounded">Contact support</button>
+              <button type="button" onclick="navigate('help')" class="border border-neutral-300 text-xs font-semibold px-4 py-2 rounded">Care &amp; warranty</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAccount() {
+      return `
+        <section class="bg-[#F7F7F8] border-b border-neutral-200 py-10">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-[11px] font-bold tracking-widest text-[#C8242B] uppercase">UCC / UNITED CYCLE</p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">RIDER ACCOUNT</h1>
+          </div>
+        </section>
+        <section class="py-12 bg-white">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div>
+              <h2 class="text-xl font-bold">YOUR RIDING STARTS HERE</h2>
+              <p class="text-xs text-neutral-600 mt-1">A central place to explore UCC rider services. No account is needed to browse the collection or ask for support.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="border border-neutral-200 rounded-xl p-5 space-y-3">
+                <h3 class="text-sm font-bold">Find your bike</h3>
+                <p class="text-xs text-neutral-600">Browse the UCC collection and discover your next ride.</p>
+                <button type="button" onclick="navigate('products')" class="ucc-btn-red text-xs font-semibold px-4 py-1.5 rounded">Explore</button>
+              </div>
+              <div class="border border-neutral-200 rounded-xl p-5 space-y-3">
+                <h3 class="text-sm font-bold">Get support</h3>
+                <p class="text-xs text-neutral-600">Sizing, warranty and service guidance in one place.</p>
+                <button type="button" onclick="navigate('help')" class="ucc-btn-red text-xs font-semibold px-4 py-1.5 rounded">Explore</button>
+              </div>
+              <div class="border border-neutral-200 rounded-xl p-5 space-y-3">
+                <h3 class="text-sm font-bold">Ride together</h3>
+                <p class="text-xs text-neutral-600">Connect with Munich Peloton or Berlin Club.</p>
+                <button type="button" onclick="navigate('club')" class="ucc-btn-red text-xs font-semibold px-4 py-1.5 rounded">Explore</button>
+              </div>
+            </div>
+            <div class="bg-[#F7F7F8] border border-neutral-200 rounded-xl p-6 space-y-3">
+              <h3 class="text-sm font-bold">Need help with an existing order?</h3>
+              <p class="text-xs text-neutral-600">Contact UCC with your order reference and purchase details. Do not include payment card information in your enquiry.</p>
+              <button type="button" onclick="navigate('contact')" class="border border-neutral-300 bg-white text-xs font-semibold px-4 py-2 rounded">Contact the team</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPrivacy() {
+      return `
+        <section class="bg-[#F7F7F8] border-b border-neutral-200 py-10">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-[11px] font-bold tracking-widest text-[#C8242B] uppercase">UCC / UNITED CYCLE</p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">PRIVACY &amp; TERMS</h1>
+          </div>
+        </section>
+        <section class="py-12 bg-white">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div>
+              <h2 class="text-xl font-bold">PRIVACY &amp; SERVICE INFORMATION</h2>
+              <p class="text-xs text-neutral-500 mt-1">UCC / UNITED CYCLE GmbH &middot; HRB 248910 Amtsgericht München</p>
+            </div>
+            <div class="space-y-4 text-xs text-neutral-600 leading-relaxed">
+              <div class="border border-neutral-200 rounded-xl p-5">
+                <h3 class="text-sm font-bold text-neutral-900 mb-1">Privacy enquiries</h3>
+                <p>For questions about personal information, access or deletion requests, contact info@uccbikes.de. Do not send sensitive payment information by email.</p>
+              </div>
+              <div class="border border-neutral-200 rounded-xl p-5">
+                <h3 class="text-sm font-bold text-neutral-900 mb-1">Terms &amp; purchase information</h3>
+                <p>Confirm current product specifications, final pricing, availability, payment and delivery conditions with UCC or your selling dealer before purchase.</p>
+              </div>
+            </div>
+            <button type="button" onclick="navigate('contact')" class="ucc-btn-red text-xs font-semibold px-5 py-2 rounded">Contact UCC</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      const main = document.getElementById("app-main");
+      const routes = {
+        "home": renderHome,
+        "about": renderAbout,
+        "products": renderProducts,
+        "product-detail": renderProductDetail,
+        "equipment": renderEquipment,
+        "news": renderNews,
+        "news-detail": renderNewsDetail,
+        "technology": renderTechnology,
+        "contact": renderContact,
+        "contact-received": renderContactReceived,
+        "help": renderHelp,
+        "club": renderClub,
+        "search": renderSearch,
+        "cart": renderCart,
+        "checkout": renderCheckout,
+        "order-confirmation": renderOrderConfirmation,
+        "account": renderAccount,
+        "privacy": renderPrivacy
+      };
+      main.innerHTML = (routes[state.route] || renderHome)();
+      updateCartBadge();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    window.addEventListener("DOMContentLoaded", render);
+  </script>
+</body>
+</html>
